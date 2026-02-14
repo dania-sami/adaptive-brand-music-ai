@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tonada Studio Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">T</div>
+      <div class="brand-text">
+        <div class="brand-title">Tonada Studio Prototype</div>
+        <div class="brand-sub">Brand owned music that adapts to context in real time</div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Pages">
+      <button class="tab is-active" data-view="demo" role="tab" aria-selected="true">Live demo</button>
+      <button class="tab" data-view="scenes" role="tab" aria-selected="false">Scenes</button>
+      <button class="tab" data-view="prompts" role="tab" aria-selected="false">Prompt pack</button>
+      <button class="tab" data-view="matcher" role="tab" aria-selected="false">Brand matcher</button>
+      <button class="tab" data-view="about" role="tab" aria-selected="false">About</button>
+    </nav>
+
+    <div class="status">
+      <span class="pill" id="statusPill">Live</span>
+      <button class="ghost" id="copyShareBtn" title="Copy a share message">Copy share</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="view is-active" id="view-demo">
+      <div class="grid">
+        <div class="card card-controls">
+          <div class="card-head">
+            <h2>Context controls</h2>
+            <p>Move anything and watch the sonic identity update instantly.</p>
+          </div>
+
+          <div class="control">
+            <label for="brandType">Space type</label>
+            <select id="brandType">
+              <option value="cafe">Cafe</option>
+              <option value="gym">Gym</option>
+              <option value="hotel">Hotel lounge</option>
+              <option value="retail">Retail store</option>
+              <option value="restaurant">Restaurant</option>
+              <option value="cowork">Coworking</option>
+            </select>
+          </div>
+
+          <div class="control">
+            <label for="brandPersonality">Brand personality</label>
+            <select id="brandPersonality">
+              <option value="minimal">Minimal and modern</option>
+              <option value="warm">Warm and inviting</option>
+              <option value="luxury">Premium and elegant</option>
+              <option value="bold">Bold and energetic</option>
+              <option value="playful">Playful and colorful</option>
+            </select>
+          </div>
+
+          <div class="control">
+            <label for="timeOfDay">Time of day</label>
+            <select id="timeOfDay">
+              <option value="morning">Morning</option>
+              <option value="midday">Midday</option>
+              <option value="evening">Evening</option>
+              <option value="late">Late</option>
+            </select>
+          </div>
+
+          <div class="slider">
+            <div class="slider-top">
+              <label for="mood">Mood</label>
+              <span class="slider-value" id="moodVal">Balanced</span>
+            </div>
+            <input id="mood" type="range" min="0" max="100" value="55" />
+            <div class="slider-hints">
+              <span>Calm</span><span>Balanced</span><span>Excited</span>
+            </div>
+          </div>
+
+          <div class="slider">
+            <div class="slider-top">
+              <label for="energy">Energy</label>
+              <span class="slider-value" id="energyVal">Medium</span>
+            </div>
+            <input id="energy" type="range" min="0" max="100" value="60" />
+            <div class="slider-hints">
+              <span>Low</span><span>Medium</span><span>High</span>
+            </div>
+          </div>
+
+          <div class="slider">
+            <div class="slider-top">
+              <label for="crowd">Crowd level</label>
+              <span class="slider-value" id="crowdVal">Busy</span>
+            </div>
+            <input id="crowd" type="range" min="0" max="100" value="65" />
+            <div class="slider-hints">
+              <span>Empty</span><span>Busy</span><span>Packed</span>
+            </div>
+          </div>
+
+          <div class="slider">
+            <div class="slider-top">
+              <label for="noise">Noise level</label>
+              <span class="slider-value" id="noiseVal">Moderate</span>
+            </div>
+            <input id="noise" type="range" min="0" max="100" value="45" />
+            <div class="slider-hints">
+              <span>Quiet</span><span>Moderate</span><span>Loud</span>
+            </div>
+          </div>
+
+          <div class="control row">
+            <label class="check">
+              <input type="checkbox" id="seasonCool" />
+              <span>Cool season palette</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="focusMode" />
+              <span>Focus mode</span>
+            </label>
+          </div>
+
+          <div class="cta-row">
+            <button class="primary" id="generateBtn">Generate fresh variation</button>
+            <button class="secondary" id="exportBtn">Export JSON</button>
+          </div>
+
+          <div class="mini-note">
+            Tip: try changing crowd and noise together for realistic transitions.
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="card card-dna">
+            <div class="card-head">
+              <h2>Sonic DNA</h2>
+              <p>What the brand should sound like right now.</p>
+            </div>
+
+            <div class="dna-grid">
+              <div class="dna-card">
+                <div class="dna-label">Identity statement</div>
+                <div class="dna-value" id="identity"></div>
+              </div>
+
+              <div class="dna-row">
+                <div class="metric">
+                  <div class="metric-top">
+                    <span>BPM</span>
+                    <strong id="bpm"></strong>
+                  </div>
+                  <div class="bar"><span id="bpmBar"></span></div>
+                </div>
+
+                <div class="metric">
+                  <div class="metric-top">
+                    <span>Intensity</span>
+                    <strong id="intensity"></strong>
+                  </div>
+                  <div class="bar"><span id="intensityBar"></span></div>
+                </div>
+              </div>
+
+              <div class="dna-row">
+                <div class="pillset">
+                  <div class="pill-title">Key and mode</div>
+                  <div class="pillwrap" id="keyMode"></div>
+                </div>
+
+                <div class="pillset">
+                  <div class="pill-title">Texture</div>
+                  <div class="pillwrap" id="texture"></div>
+                </div>
+              </div>
+
+              <div class="dna-card">
+                <div class="dna-label">Instrumentation palette</div>
+                <div class="tags" id="instruments"></div>
+              </div>
+
+              <div class="dna-card">
+                <div class="dna-label">Do</div>
+                <ul class="rules" id="doRules"></ul>
+              </div>
+
+              <div class="dna-card">
+                <div class="dna-label">Do not</div>
+                <ul class="rules" id="dontRules"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card card-prompt">
+            <div class="card-head">
+              <h2>Generation prompt</h2>
+              <p>Short prompt plus detailed prompt and transitions are in Prompt pack.</p>
+            </div>
+
+            <div class="prompt-box">
+              <div class="prompt-top">
+                <div class="prompt-title">One line prompt</div>
+                <button class="ghost" id="copyPromptBtn">Copy</button>
+              </div>
+              <pre id="promptOne"></pre>
+            </div>
+
+            <div class="prompt-box">
+              <div class="prompt-top">
+                <div class="prompt-title">Reasoning snapshot</div>
+                <button class="ghost" id="copyReasonBtn">Copy</button>
+              </div>
+              <div class="explain" id="explain"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-scenes">
+      <div class="page-head">
+        <h1>Scene mode</h1>
+        <p>Click a scene to see a smooth shift. This mirrors how adaptive brand music can behave in real environments.</p>
+      </div>
+
+      <div class="scene-grid" id="sceneGrid"></div>
+
+      <div class="card scene-note">
+        <h2>How to use this in a meeting</h2>
+        <p>Pick two scenes and explain what changed and why. The value is the intent, the control, and the consistency with the brand.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-prompts">
+      <div class="page-head">
+        <h1>Prompt pack</h1>
+        <p>Structured prompts for generation, looping, and transitions. Also includes an API ready JSON payload.</p>
+      </div>
+
+      <div class="grid prompts-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2>Prompt pack</h2>
+            <p>Generated from the current Live demo context.</p>
+          </div>
+
+          <div class="prompt-pack">
+            <div class="pack-row">
+              <div class="pack-label">Short prompt</div>
+              <div class="pack-actions"><button class="ghost" data-copy="packShort">Copy</button></div>
+            </div>
+            <pre id="packShort"></pre>
+
+            <div class="divider"></div>
+
+            <div class="pack-row">
+              <div class="pack-label">Detailed prompt</div>
+              <div class="pack-actions"><button class="ghost" data-copy="packLong">Copy</button></div>
+            </div>
+            <pre id="packLong"></pre>
+
+            <div class="divider"></div>
+
+            <div class="pack-row">
+              <div class="pack-label">Loop prompt</div>
+              <div class="pack-actions"><button class="ghost" data-copy="packLoop">Copy</button></div>
+            </div>
+            <pre id="packLoop"></pre>
+
+            <div class="divider"></div>
+
+            <div class="pack-row">
+              <div class="pack-label">Transition prompt</div>
+              <div class="pack-actions"><button class="ghost" data-copy="packTransition">Copy</button></div>
+            </div>
+            <pre id="packTransition"></pre>
+
+            <div class="divider"></div>
+
+            <div class="pack-row">
+              <div class="pack-label">Fallback prompt</div>
+              <div class="pack-actions"><button class="ghost" data-copy="packFallback">Copy</button></div>
+            </div>
+            <pre id="packFallback"></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>API payload</h2>
+            <p>Example JSON output from the same context.</p>
+          </div>
+
+          <div class="json-box">
+            <div class="prompt-top">
+              <div class="prompt-title">JSON</div>
+              <button class="ghost" id="copyJsonBtn">Copy</button>
+            </div>
+            <pre id="jsonOut"></pre>
+          </div>
+
+          <div class="mini-note">
+            This is intentionally structured to be easy to send to a backend.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-matcher">
+      <div class="page-head">
+        <h1>Brand matcher</h1>
+        <p>Compare two brand personalities and see how their sonic DNA differs.</p>
+      </div>
+
+      <div class="grid matcher-grid">
+        <div class="card">
+          <div class="card-head">
+            <h2>Select brands</h2>
+            <p>Pick two profiles and compare.</p>
+          </div>
+
+          <div class="matcher-controls">
+            <div class="control">
+              <label for="matchA">Profile A</label>
+              <select id="matchA"></select>
+            </div>
+            <div class="control">
+              <label for="matchB">Profile B</label>
+              <select id="matchB"></select>
+            </div>
+            <button class="primary" id="compareBtn">Compare</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Comparison</h2>
+            <p>Differences explained in plain language, plus a quick action plan.</p>
+          </div>
+
+          <div class="compare-out" id="compareOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-about">
+      <div class="page-head">
+        <h1>About this prototype</h1>
+        <p>This is a small concept build that demonstrates how brand owned music could be controlled and adapted with context signals.</p>
+      </div>
+
+      <div class="grid about-grid">
+        <div class="card">
+          <h2>What it shows</h2>
+          <ul class="bullets">
+            <li>Context inputs mapped to consistent musical intent</li>
+            <li>Brand Sonic DNA rules that keep sound on brand</li>
+            <li>Prompt packs for generation, looping, and transitions</li>
+            <li>API ready structured payload for product thinking</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>How I would extend it</h2>
+          <ul class="bullets">
+            <li>Connect to an audio engine and crossfade layers in real time</li>
+            <li>Use feedback signals to learn preference per venue</li>
+            <li>Build a library of brand motifs with safe guardrails</li>
+            <li>Add evaluation metrics for consistency and listener comfort</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card endcard">
+        <h2>Ready to demo</h2>
+        <p>Open index.html and click Live demo. Then use Scene mode to show transitions. Export JSON to show product readiness.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">Prototype build by Dania</div>
+    <div class="footer-right">Offline demo, no tracking, no external APIs required</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
